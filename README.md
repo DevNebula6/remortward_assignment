@@ -99,6 +99,10 @@ flutter run --dart-define=USE_FAKE_AUTH=true
 
 The device needs a screen lock (PIN, pattern or fingerprint) for export and sign-out to work.
 
+## Design notes
+
+The design choices, challenges and possible improvements are written up in [DESIGN_NOTES.md](DESIGN_NOTES.md).
+
 ## Tests
 
 ```bash
