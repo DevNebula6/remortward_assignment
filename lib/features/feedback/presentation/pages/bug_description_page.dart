@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/utils/validators.dart';
+import '../../../../core/widgets/form_box_field.dart';
+import '../../../../core/widgets/report_sheet.dart';
+import '../../../../core/widgets/step_meter.dart';
 import '../bloc/feedback_flow_bloc.dart';
-import '../widgets/step_header.dart';
+import '../widgets/desk_bars.dart';
 import 'media_collection_page.dart';
 
-/// Step 2: what went wrong.
+/// Sheet 2: what went wrong.
 class BugDescriptionPage extends StatefulWidget {
   const BugDescriptionPage({super.key});
 
@@ -25,7 +28,7 @@ class _BugDescriptionPageState extends State<BugDescriptionPage> {
   @override
   void initState() {
     super.initState();
-    // Restore the draft if the user comes back to this step.
+    // Restore the draft if the reporter comes back to this sheet.
     final draft = context.read<FeedbackFlowBloc>().state;
     _titleController = TextEditingController(text: draft.title);
     _descriptionController = TextEditingController(text: draft.description);
@@ -59,12 +62,13 @@ class _BugDescriptionPageState extends State<BugDescriptionPage> {
     );
   }
 
-  String? _validateDescription(String? value) {
+  String? _validateDescription(String value) {
     final error = Validators.required(value, 'Description');
     if (error != null) return error;
-    if (value!.trim().length < _minDescriptionLength) {
-      return 'Please add a little more detail '
-          '(at least $_minDescriptionLength characters)';
+    final missing = _minDescriptionLength - value.trim().length;
+    if (missing > 0) {
+      return 'Add a little more detail ($missing more characters) so the '
+          'team can reproduce it';
     }
     return null;
   }
@@ -75,61 +79,50 @@ class _BugDescriptionPageState extends State<BugDescriptionPage> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _saveDraft();
       },
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Describe the issue')),
-        body: SafeArea(
-          child: Form(
-            key: _formKey,
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                const StepHeader(
-                  step: 2,
-                  title: 'What went wrong?',
-                  subtitle: 'Describe the bug and how to reproduce it.',
-                ),
-                const SizedBox(height: 24),
-                TextFormField(
-                  controller: _titleController,
-                  decoration: const InputDecoration(
-                    labelText: 'Issue summary',
-                    hintText: 'e.g. App crashes when uploading a photo',
-                  ),
-                  textCapitalization: TextCapitalization.sentences,
-                  textInputAction: TextInputAction.next,
-                  maxLength: 100,
-                  validator: (v) => Validators.required(v, 'Summary'),
-                ),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _descriptionController,
-                  decoration: const InputDecoration(
-                    labelText: 'Detailed description',
-                    hintText:
-                        'What happened, what you expected, and steps to '
-                        'reproduce it.',
-                    alignLabelWithHint: true,
-                  ),
-                  textCapitalization: TextCapitalization.sentences,
-                  minLines: 6,
-                  maxLines: 12,
-                  validator: _validateDescription,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _deviceController,
-                  decoration: const InputDecoration(
-                    labelText: 'Device the issue occurred on',
-                    helperText: 'Pre-filled with this device; edit if needed.',
-                  ),
-                  textInputAction: TextInputAction.done,
-                  validator: (v) => Validators.required(v, 'Device'),
-                ),
-                const SizedBox(height: 24),
-                FilledButton(onPressed: _next, child: const Text('Next')),
-              ],
+      child: Form(
+        key: _formKey,
+        child: ReportScreen(
+          deskBar: const FlowDeskBar(),
+          masthead: const StepMeter(step: 2),
+          title: 'What went wrong?',
+          subtitle: 'Describe what happened and how to make it happen again.',
+          footer: FilledButton(onPressed: _next, child: const Text('Next')),
+          children: [
+            FormBoxField(
+              label: 'Issue summary',
+              controller: _titleController,
+              hint: 'e.g. App crashes when uploading a photo',
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.next,
+              maxLength: 100,
+              validator: (v) => Validators.required(v, 'Summary'),
             ),
-          ),
+            const SizedBox(height: 16),
+            FormBoxField(
+              label: 'What happened',
+              controller: _descriptionController,
+              hint:
+                  'What you did, what you expected, and what happened '
+                  'instead.',
+              textCapitalization: TextCapitalization.sentences,
+              keyboardType: TextInputType.multiline,
+              minLines: 5,
+              maxLines: 10,
+              validator: _validateDescription,
+            ),
+            const SizedBox(height: 16),
+            FormBoxField(
+              label: 'Device with the problem',
+              controller: _deviceController,
+              hint: 'e.g. Pixel 7 · Android 14',
+              helper:
+                  'Filled in from this phone. Change it if the problem was '
+                  'on another device.',
+              textInputAction: TextInputAction.done,
+              validator: (v) => Validators.required(v, 'Device'),
+              onSubmitted: (_) => _next(),
+            ),
+          ],
         ),
       ),
     );
