@@ -44,7 +44,7 @@ void configureDependencies({required bool useFakeAuth}) {
               ownerDataSource: sl(),
             ),
     )
-    ..registerFactory(() => AuthBloc(sl()));
+    ..registerFactory(() => AuthBloc(sl(), sl()));
 
   // Feedback
   sl

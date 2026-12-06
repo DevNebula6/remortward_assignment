@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/services/biometric_service.dart';
 import '../../domain/entities/app_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 
@@ -9,13 +10,14 @@ part 'auth_event.dart';
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc(this._authRepository) : super(const AuthState()) {
+  AuthBloc(this._authRepository, this._biometric) : super(const AuthState()) {
     on<AuthSubscriptionRequested>(_onSubscriptionRequested);
     on<AuthGoogleSignInRequested>(_onGoogleSignInRequested);
     on<AuthSignOutRequested>(_onSignOutRequested);
   }
 
   final AuthRepository _authRepository;
+  final BiometricService _biometric;
 
   Future<void> _onSubscriptionRequested(
     AuthSubscriptionRequested event,
@@ -57,10 +59,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
+  /// The phone is handed to strangers, so signing out needs the owner's
+  /// fingerprint / device credential, the same as exporting.
   Future<void> _onSignOutRequested(
     AuthSignOutRequested event,
     Emitter<AuthState> emit,
-  ) {
-    return _authRepository.signOut();
+  ) async {
+    emit(state.copyWith(errorMessage: () => null));
+    try {
+      final verified = await _biometric.authenticate(
+        'Confirm it is you to sign out',
+      );
+      if (verified) await _authRepository.signOut();
+    } on AppException catch (e) {
+      emit(state.copyWith(errorMessage: () => e.message));
+    }
   }
 }
