@@ -28,6 +28,7 @@ class FeedbackApp extends StatelessWidget {
         title: 'Feedback Collector',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
         home: const _AuthGate(),
       ),
     );
