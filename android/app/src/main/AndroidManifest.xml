@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only used on Android 9 and below, which have no MediaStore Downloads collection. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
     <application
-        android:label="remortward_assignment"
+        android:label="Feedback Collector"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
