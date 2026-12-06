@@ -19,7 +19,7 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
   static const _mediaFolder = 'Media';
 
   @override
-  Future<void> submit(FeedbackSubmission submission) async {
+  Future<int> submit(FeedbackSubmission submission) async {
     final now = DateTime.now();
     final stamp = fileStamp(now);
 
@@ -41,7 +41,7 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
       );
     }
 
-    await _db.insertFeedback(
+    return _db.insertFeedback(
       user: submission.user.toMap(),
       feedback: {
         'owner_name': submission.ownerName,

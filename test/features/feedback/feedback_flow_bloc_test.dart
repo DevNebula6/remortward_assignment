@@ -14,9 +14,10 @@ class _FakeRepository implements FeedbackRepository {
   Object? error;
 
   @override
-  Future<void> submit(FeedbackSubmission submission) async {
+  Future<int> submit(FeedbackSubmission submission) async {
     if (error != null) throw error!;
     submitted = submission;
+    return 7;
   }
 
   @override

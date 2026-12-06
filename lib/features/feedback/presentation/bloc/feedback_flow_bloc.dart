@@ -135,7 +135,7 @@ class FeedbackFlowBloc extends Bloc<FeedbackFlowEvent, FeedbackFlowState> {
       ),
     );
     try {
-      await _repository.submit(
+      final reportId = await _repository.submit(
         FeedbackSubmission(
           ownerName: event.ownerName,
           ownerEmail: event.ownerEmail,
@@ -146,7 +146,12 @@ class FeedbackFlowBloc extends Bloc<FeedbackFlowEvent, FeedbackFlowState> {
           attachments: state.attachments,
         ),
       );
-      emit(state.copyWith(status: SubmissionStatus.success));
+      emit(
+        state.copyWith(
+          status: SubmissionStatus.success,
+          lastReportId: reportId,
+        ),
+      );
     } on AppException catch (e) {
       emit(
         state.copyWith(

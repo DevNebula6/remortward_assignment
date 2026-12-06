@@ -13,6 +13,7 @@ final class FeedbackFlowState extends Equatable {
     this.isPicking = false,
     this.status = SubmissionStatus.idle,
     this.errorMessage,
+    this.lastReportId,
   });
 
   final FeedbackUser? user;
@@ -27,6 +28,9 @@ final class FeedbackFlowState extends Equatable {
   final SubmissionStatus status;
   final String? errorMessage;
 
+  /// Number of the report just filed, shown on the reporter's copy.
+  final int? lastReportId;
+
   bool get canAddMedia =>
       attachments.length < FeedbackFlowBloc.maxAttachments && !isPicking;
 
@@ -40,6 +44,7 @@ final class FeedbackFlowState extends Equatable {
     bool? isPicking,
     SubmissionStatus? status,
     String? Function()? errorMessage,
+    int? lastReportId,
   }) {
     return FeedbackFlowState(
       user: user ?? this.user,
@@ -51,6 +56,7 @@ final class FeedbackFlowState extends Equatable {
       isPicking: isPicking ?? this.isPicking,
       status: status ?? this.status,
       errorMessage: errorMessage != null ? errorMessage() : this.errorMessage,
+      lastReportId: lastReportId ?? this.lastReportId,
     );
   }
 
@@ -65,5 +71,6 @@ final class FeedbackFlowState extends Equatable {
     isPicking,
     status,
     errorMessage,
+    lastReportId,
   ];
 }
