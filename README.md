@@ -77,21 +77,12 @@ Requirements: Flutter 3.47 or later, plus an Android device or emulator.
 
 ```bash
 flutter pub get
-```
-
-### Firebase (needed for real Google sign-in)
-
-1. Create a Firebase project and enable **Google** under Authentication → Sign-in method.
-2. Run `flutterfire configure` and choose Android. This adds `google-services.json` and the Google services Gradle plugin.
-3. Add your debug SHA-1 to the Firebase Android app. You can get it with `cd android && ./gradlew signingReport`.
-
-```bash
 flutter run
 ```
 
-### Run without Firebase
+### Run without Google sign-in
 
-To try the app without setting up Firebase, use a fake sign-in that logs in as a sample owner:
+To try the app without signing in with Google, use a fake sign-in that logs in as a sample owner:
 
 ```bash
 flutter run --dart-define=USE_FAKE_AUTH=true
