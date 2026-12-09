@@ -14,7 +14,15 @@
       },
       "oauth_client": [
         {
-          "client_id": "437032080135-a0eg8g5eu9i4knf4m0t7ae6kmuqg581p.apps.googleusercontent.com",
+          "client_id": "437032080135-3nak5dnfb976qu1cmlvn7cmaka8u0e5h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.remortward_assignment",
+            "certificate_hash": "892f0d6bcf146a00579a856f155af9ff2cb633e2"
+          }
+        },
+        {
+          "client_id": "437032080135-cfotisbbav8a619d836v09qnbr03m97u.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
@@ -29,6 +37,13 @@
             {
               "client_id": "437032080135-a0eg8g5eu9i4knf4m0t7ae6kmuqg581p.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "437032080135-dlnk7vrk60ndkoke17ihe6rmme6r51fa.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.taskManagementApp"
+              }
             }
           ]
         }
@@ -43,7 +58,7 @@
       },
       "oauth_client": [
         {
-          "client_id": "437032080135-a0eg8g5eu9i4knf4m0t7ae6kmuqg581p.apps.googleusercontent.com",
+          "client_id": "437032080135-cfotisbbav8a619d836v09qnbr03m97u.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
@@ -58,6 +73,13 @@
             {
               "client_id": "437032080135-a0eg8g5eu9i4knf4m0t7ae6kmuqg581p.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "437032080135-dlnk7vrk60ndkoke17ihe6rmme6r51fa.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.taskManagementApp"
+              }
             }
           ]
         }
@@ -72,7 +94,7 @@
       },
       "oauth_client": [
         {
-          "client_id": "437032080135-a0eg8g5eu9i4knf4m0t7ae6kmuqg581p.apps.googleusercontent.com",
+          "client_id": "437032080135-cfotisbbav8a619d836v09qnbr03m97u.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
@@ -87,6 +109,13 @@
             {
               "client_id": "437032080135-a0eg8g5eu9i4knf4m0t7ae6kmuqg581p.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "437032080135-dlnk7vrk60ndkoke17ihe6rmme6r51fa.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.taskManagementApp"
+              }
             }
           ]
         }
